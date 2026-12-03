@@ -1,92 +1,72 @@
 # Analyse du Cahier des Charges & Architecture — CARN
 
 **Projet :** Centre d'Alliance de Réveil des Nations (CARN)  
-**Phase actuelle :** Première étape — Application Frontend de démonstration (`React · Vite · React Router · CSS`)  
-**Phase ultérieure :** Deuxième étape — Backend, Base de données, Authentification et Contrôles d'accès serveur
+**Référence :** Cahier des charges — version synthétique actualisée (palette turquoise / bleu pétrole / rouge vif)  
+**Phase actuelle :** Première étape — Application Frontend de démonstration (`React · Vite · React Router · CSS · Tailwind CSS`)  
+**Phase ultérieure :** Deuxième étape — Backend, Base de données, Authentification réelle et services nécessaires
 
 ---
 
 ## 1. Synthèse des exigences du cahier des charges
 
-1. **Identité visuelle (Section 3)** :
-   - **Bleu marine** (`#0F2744`) : couleur principale (confiance et stabilité).
-   - **Bleu clair** (`#E8F1FA`, `#3B82C4`) : couleur secondaire (douceur).
-   - **Blanc** (`#FFFFFF`, `#F8FAFC`) : clarté et lisibilité.
-   - **Touches dorées** (`#C89D3C`) : mise en valeur discrète sans surcharge.
-   - **Sobriété & ergonomie** : design simple, élégant, professionnel, chaleureux, sans décorations religieuses excessives, entièrement responsive (mobile, tablette, ordinateur).
+1. **Identité visuelle (Section 7)** — palette officielle :
 
-2. **Organisation multi-pages (Sections 4 & 9)** :
-   - Navigation principale : `Accueil`, `À propos`, `Programmes`, `Librairie`, `Contact`, `Mon compte`.
-   - Page d'accueil en tant que vitrine synthétique (renvoyant vers les pages dédiées sans tout afficher sur l'accueil).
-   - Librairie indépendante avec prix en **FCFA**, disponibilité, fiche détaillée (`/librairie/:id`) et demande de commande.
+   | Couleur | HEX | Utilisation dans l'application |
+   | --- | --- | --- |
+   | Turquoise | `#14B8A6` | Couleur principale et dominante : boutons, liens, éléments actifs, bordures. Les nuances `#0D9488` / `#0F766E` sont utilisées pour les boutons et textes afin de rester lisibles. |
+   | Blanc doux | `#F8FDFC` | Fond des pages, cartes et espaces clairs. |
+   | Gris élégant | `#6B7280` | Textes secondaires et informations discrètes. |
+   | Bleu pétrole | `#0B3B50` | Titres, textes forts, navigation, footer et barres latérales. |
+   | Rouge vif | `#E52420` | Petites touches uniquement : bouton important, pastilles « urgent », petits accents d'icône. |
 
-3. **Séparation stricte des espaces privés (Sections 5, 6, 7 & 9)** :
-   - **Espace Membre (`/membre/*`)** : accès personnel cloisonné aux données du membre connecté (profil avec champs modifiables autorisés, programmes/annonces, enseignements, librairie et suivi de ses demandes de commande, cotisations/contributions personnelles, présences personnelles, notifications).
-   - **Espace Administration (`/admin/*`)** : distinct de l'espace membre, avec comptes individuels par responsable (aucun code universel partagé) et contrôle d'accès par permissions (`members`, `events`, `bookstore`, `finances`, `attendance`, `access`).
+   - Style chaleureux, sobre et professionnel, **sans symboles catholiques ni décorations religieuses excessives** : l'emblème en croix a été remplacé par une flamme stylisée (le « réveil »).
+   - Animations discrètes : boutons qui réagissent au survol et au clic, transitions douces entre les pages, apparition progressive des sections, animation de chargement, retours visuels après une action. Elles sont désactivées si l'appareil demande de réduire les animations.
+   - Footer compact : coordonnées, liens rapides et réseaux sociaux uniquement.
+   - Interface responsive (téléphone, tablette, ordinateur).
 
-4. **Sécurité & Données fictives (Sections 7 & 8)** :
-   - Cette version frontend utilise des données fictives centralisées dans `src/data/mockData.js` et `src/config/siteConfig.js`.
-   - Comme stipulé à la section 7, les contrôles frontend ne constituent pas une sécurité réelle tant que le backend et les contrôles serveur ne sont pas déployés.
+2. **Pages du site (Section 2)** — chaque rubrique ouvre une page distincte :
+   - `Accueil` : bienvenue, présentation courte, pasteur, prochains programmes, quelques livres, derniers enseignements.
+   - `À propos` : histoire, vision, mission, valeurs, pasteur.
+   - `Programmes` : événements à venir et passés (titre, date, heure, lieu, description).
+   - `Librairie` : couverture, titre, auteur, description, prix en **FCFA**, disponibilité, demande de commande (`/librairie/:id`).
+   - `Médiathèque` (`/mediatheque`) : enseignements audio classés par thème, prédicateur ou date, avec lecteur (lecture, pause, reprise).
+   - `Contact` : coordonnées, réseaux sociaux, formulaire, carte.
+
+3. **Espace membre (`/membre/*`, Section 3)** : profil (champs autorisés), programmes et notifications, médiathèque, **QR code personnel** (`/membre/qr-code`), historique des présences, des commandes et des cotisations.
+
+4. **QR code et présences (Section 4)** : le QR code d'un membre contient `CARN-MEMBRE:<code membre>`. Dans `/admin/presences`, le responsable choisit l'activité puis scanne le QR code (caméra via l'API `BarcodeDetector` de Chrome / Edge, ou lecteur externe qui saisit le code). Une recherche manuelle par nom ou code est prévue. Les doubles enregistrements (même membre, même activité) sont refusés.
+
+5. **Notifications et médiathèque (Section 5)** : les responsables publient des notifications typées (culte, programme, annonce urgente, changement d'horaire ou de lieu, nouvel enseignement, annonce générale). L'ajout d'un audio publie automatiquement une notification « Nouvel enseignement ». Les responsables avec la permission `media` ajoutent, modifient, classent ou retirent les audios (`/admin/mediatheque`).
+
+6. **Espace d'administration (`/admin/*`, Section 6)** : comptes individuels, aucun code universel partagé, permissions `members`, `events`, `media`, `bookstore`, `finances`, `attendance`, `access`. La connexion se fait par l'adresse directe `/mon-compte/admin` (non affichée sur le site public).
+
+7. **Sécurité (Section 8)** : cette version frontend utilise des données fictives (`src/data/mockData.js`, `src/config/siteConfig.js`). Les contrôles frontend **ne constituent pas une sécurité réelle** et ne doivent pas être présentés comme tels : authentification, permissions, sauvegarde des présences, comptes, commandes et notifications à distance nécessitent le backend.
 
 ---
 
-## 2. Arborescence créée
+## 2. Arborescence principale
 
 ```text
 alliance/
-├── docs/
-│   └── ANALYSE_CAHIER_DES_CHARGES.md
+├── docs/ANALYSE_CAHIER_DES_CHARGES.md
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── audio/demo-enseignement.wav     # son d'essai (à remplacer par les vrais audios)
 ├── src/
-│   ├── assets/
-│   │   └── pastor-portrait.svg
 │   ├── components/
-│   │   ├── BookCover.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Icons.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── PrivateLayout.jsx
-│   │   ├── ProtectedRoute.jsx
-│   │   ├── PublicLayout.jsx
-│   │   └── StatusBadge.jsx
-│   ├── config/
-│   │   └── siteConfig.js
-│   ├── context/
-│   │   └── AppContext.jsx
-│   ├── data/
-│   │   └── mockData.js
+│   │   ├── media/AudioPlayer.jsx       # lecteur audio
+│   │   ├── media/MediaLibrary.jsx      # liste + filtres de la médiathèque
+│   │   ├── ui/                         # Button, Reveal, SectionHeading (Tailwind)
+│   │   ├── CategoryBadge.jsx, QrScanner.jsx, Navbar.jsx, Footer.jsx, ...
+│   ├── config/siteConfig.js
+│   ├── context/AppContext.jsx
+│   ├── data/mockData.js
 │   ├── pages/
-│   │   ├── admin/
-│   │   │   ├── AdminAccessPage.jsx
-│   │   │   ├── AdminAttendancePage.jsx
-│   │   │   ├── AdminBookstorePage.jsx
-│   │   │   ├── AdminContributionsPage.jsx
-│   │   │   ├── AdminDashboardPage.jsx
-│   │   │   ├── AdminMembersPage.jsx
-│   │   │   └── AdminProgramsPage.jsx
-│   │   ├── auth/
-│   │   │   ├── AccountHubPage.jsx
-│   │   │   ├── AdminLoginPage.jsx
-│   │   │   └── MemberLoginPage.jsx
-│   │   ├── member/
-│   │   │   ├── MemberAttendancePage.jsx
-│   │   │   ├── MemberBookstorePage.jsx
-│   │   │   ├── MemberContributionsPage.jsx
-│   │   │   ├── MemberDashboardPage.jsx
-│   │   │   ├── MemberProfilePage.jsx
-│   │   │   ├── MemberProgramsPage.jsx
-│   │   │   └── MemberTeachingsPage.jsx
-│   │   └── public/
-│   │       ├── AboutPage.jsx
-│   │       ├── BookDetailPage.jsx
-│   │       ├── BookstorePage.jsx
-│   │       ├── ContactPage.jsx
-│   │       ├── HomePage.jsx
-│   │       └── ProgramsPage.jsx
-│   ├── styles/
-│   │   ├── global.css
-│   │   └── theme.css
+│   │   ├── public/   (Accueil, À propos, Programmes, Librairie, Médiathèque, Contact)
+│   │   ├── auth/     (Mon compte, connexion membre, connexion admin)
+│   │   ├── member/   (tableau de bord, profil, QR code, programmes, médiathèque, librairie, cotisations, présences)
+│   │   └── admin/    (tableau de bord, membres, programmes & notifications, médiathèque, librairie, cotisations, présences, accès)
+│   ├── styles/       (theme.css, global.css, index.css)
 │   ├── App.jsx
 │   └── main.jsx
 └── index.html
@@ -94,29 +74,29 @@ alliance/
 
 ---
 
-## 3. Éléments à confirmer avant la mise en production (Section 12)
+## 3. Informations à fournir et à confirmer avant la mise en production (Section 9)
 
 Tous ces éléments sont isolés dans `src/config/siteConfig.js` et `src/data/mockData.js` pour un remplacement rapide :
 
-- [ ] **Pasteur / Prophète** : nom exact, photographie officielle et biographie validée.
-- [ ] **Coordonnées CARN** : adresse physique exacte, coordonnées GPS pour la carte, numéros de téléphone, courriel officiel et liens vers les réseaux sociaux.
-- [ ] **Programmes** : calendrier réel des cultes, veillées, séminaires, conférences et lieux.
-- [ ] **Librairie** : catalogue définitif, couvertures réelles, prix en FCFA, disponibilité, et modalités officielles de commande, de paiement et de livraison.
-- [ ] **Cotisations et contributions** : règles de suivi, types de contributions et personnes autorisées à consulter les données financières.
-- [ ] **Rôles administratifs** : liste exacte des responsables, rôles et permissions associées.
+- [ ] **Coordonnées officielles** : adresse exacte, coordonnées GPS, téléphones, courriel, réseaux sociaux.
+- [ ] **Pasteur ou prédicateur** : nom, photo officielle, biographie.
+- [ ] **Programmes** : calendrier réel des activités.
+- [ ] **Librairie** : catalogue, couvertures, prix en FCFA, modalités de commande.
+- [ ] **Médiathèque** : fichiers audio autorisés à la diffusion ; possibilité ou non de téléchargement hors connexion.
+- [ ] **Responsables** : liste des responsables et de leurs permissions.
+- [ ] **Règles de gestion** : présences, cotisations et contributions.
+- [ ] **Notifications** : mode d'envoi (dans l'espace membre uniquement, push, e-mail).
 
 ---
 
-## 4. Préparation Phase 2 (Backend ultérieur)
+## 4. Préparation Phase 2 (Backend)
 
-L'état applicatif dans `src/context/AppContext.jsx` modélise déjà les entités métier prêtes à être reliées à une API REST/GraphQL et une base de données relationnelle :
-- `members` (dossiers membres, état de compte `active | pending | suspended`)
-- `adminAccounts` (comptes individuels, rôle, permissions granulaires, statut)
-- `events` (catégorie, date ISO, horaire, lieu, description)
-- `announcements` (titre, contenu, date, audience, auteur)
-- `teachings` (titre, série, prédicateur, date, format, durée, résumé)
-- `books` (titre, auteur, prix FCFA, disponibilité, stock, description, thème couverture)
-- `orders` (membre ou visiteur, livre, quantité, statut `En attente | Confirmée | Livrée | Annulée`)
-- `contributions` (membre, type, montant FCFA, date, mode, référence)
-- `attendance` (événement, membre, statut `Présent | Excusé | Absent`, date)
-- `notifications` (destinataire, titre, message, statut lu/non lu)
+L'état applicatif (`src/context/AppContext.jsx`) modélise les entités métier à relier à une API et une base de données :
+- `members` (dossier membre, code membre utilisé dans le QR code, statut)
+- `adminAccounts` (comptes individuels, rôle, permissions, statut)
+- `events` (catégorie, date, horaire, lieu, description)
+- `announcements` (titre, catégorie, contenu, date, audience, auteur)
+- `teachings` — médiathèque (titre, thème, prédicateur, date, durée, description, fichier audio)
+- `books`, `orders`, `contributions`
+- `attendance` (événement, membre, statut, date — un seul enregistrement par membre et par activité)
+- `notifications` (destinataire, titre, message, lu / non lu)

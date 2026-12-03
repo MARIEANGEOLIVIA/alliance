@@ -1,8 +1,8 @@
 const COVER_THEMES = {
-  navy: 'linear-gradient(150deg, #0F2744 0%, #1F487A 100%)',
-  royal: 'linear-gradient(150deg, #16365E 0%, #2B6AA6 100%)',
-  slate: 'linear-gradient(150deg, #10253F 0%, #3B82C4 100%)',
-  deep: 'linear-gradient(150deg, #071426 0%, #16365E 100%)',
+  navy: 'linear-gradient(150deg, #0B3B50 0%, #1A5E7D 100%)',
+  royal: 'linear-gradient(150deg, #114B66 0%, #0D9488 100%)',
+  slate: 'linear-gradient(150deg, #0B3B50 0%, #14B8A6 100%)',
+  deep: 'linear-gradient(150deg, #062433 0%, #114B66 100%)',
 }
 
 export function BookCover({ book, compact = false }) {

@@ -83,7 +83,7 @@ export function AdminMembersPage() {
       </div>
 
       {/* Formulaire ajout / modification */}
-      <div className="card card-gold-top">
+      <div className="card card-accent-top">
         <h2 style={{ fontSize: '1.2rem', marginBottom: '0.85rem' }}>
           {editingId ? 'Modifier le dossier membre' : 'Ajouter un nouveau membre'}
         </h2>

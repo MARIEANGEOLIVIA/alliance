@@ -1,6 +1,7 @@
 import { useApp } from '../../context/useApp'
 import { formatDateFr, isUpcomingEvent } from '../../utils/formatters'
 import { CalendarIcon, ClockIcon, MapPinIcon } from '../../components/Icons'
+import { CategoryBadge } from '../../components/CategoryBadge'
 
 export function MemberProgramsPage() {
   const { events, announcements } = useApp()
@@ -18,7 +19,7 @@ export function MemberProgramsPage() {
         </p>
       </div>
 
-      <div className="card card-gold-top">
+      <div className="card card-accent-top">
         <h2 style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>Annonces officielles ({announcements.length})</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
           {announcements.map((ann) => (
@@ -33,7 +34,10 @@ export function MemberProgramsPage() {
             >
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.5rem' }}>
                 <h3 style={{ fontSize: '1.05rem' }}>{ann.title}</h3>
-                <span className="badge badge-sky">{ann.audience}</span>
+                <span style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                  <CategoryBadge category={ann.category} />
+                  <span className="badge badge-sky">{ann.audience}</span>
+                </span>
               </div>
               <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', marginTop: '0.45rem' }}>
                 {ann.content}

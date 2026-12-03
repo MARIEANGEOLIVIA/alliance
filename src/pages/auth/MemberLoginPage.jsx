@@ -33,7 +33,7 @@ export function MemberLoginPage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <Link to="/mon-compte" style={{ color: 'var(--gold-400)', fontSize: '0.9rem', fontWeight: 600 }}>
+          <Link to="/mon-compte" style={{ color: 'var(--turquoise-300)', fontSize: '0.9rem', fontWeight: 600 }}>
             ← Retour au portail Mon compte
           </Link>
           <h1 style={{ marginTop: '0.45rem' }}>Connexion — Espace Membre</h1>
@@ -44,7 +44,7 @@ export function MemberLoginPage() {
       <section className="section">
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'start', gap: '2rem' }}>
-            <div className="card card-gold-top">
+            <div className="card card-accent-top">
               <h2 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>Identifiants personnels</h2>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1.2rem' }}>
                 Saisissez votre adresse courriel ou votre code membre (ex. <code>CARN-M-001</code>).
@@ -87,7 +87,7 @@ export function MemberLoginPage() {
               </form>
             </div>
 
-            <div className="card" style={{ backgroundColor: 'var(--sky-50)' }}>
+            <div className="card" style={{ backgroundColor: 'var(--turquoise-50)' }}>
               <span className="section-eyebrow">Comptes de démonstration</span>
               <h3 style={{ marginBottom: '0.5rem' }}>Tester l’isolation des profils membres</h3>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
@@ -111,7 +111,7 @@ export function MemberLoginPage() {
                     onClick={() => handleQuickSelect(m.email)}
                   >
                     <div>
-                      <div style={{ fontWeight: 700, color: 'var(--navy-900)' }}>{m.fullName}</div>
+                      <div style={{ fontWeight: 700, color: 'var(--petrole-900)' }}>{m.fullName}</div>
                       <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                         {m.memberCode} · {m.email}
                       </div>

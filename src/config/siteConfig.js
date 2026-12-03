@@ -96,7 +96,8 @@ export const siteConfig = {
 
   adminPermissionsCatalog: [
     { key: 'members', label: 'Gestion des membres' },
-    { key: 'events', label: 'Programmes & annonces' },
+    { key: 'events', label: 'Programmes & notifications' },
+    { key: 'media', label: 'Médiathèque audio' },
     { key: 'bookstore', label: 'Librairie & commandes' },
     { key: 'finances', label: 'Cotisations & contributions' },
     { key: 'attendance', label: 'Gestion des présences' },

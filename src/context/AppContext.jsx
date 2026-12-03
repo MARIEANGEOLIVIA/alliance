@@ -13,17 +13,12 @@ import {
   initialTeachings,
 } from '../data/mockData'
 
-const STORAGE_KEY = 'carn_demo_state_v1'
+// Incrémenter la version à chaque modification de la structure des données
+// de démonstration : les anciens états enregistrés seront alors ignorés.
+const STORAGE_KEY = 'carn_demo_state_v3'
+const LEGACY_STORAGE_KEYS = ['carn_demo_state_v1', 'carn_demo_state_v2']
 
-function getInitialState() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      return JSON.parse(saved)
-    }
-  } catch {
-    // Ignorer les erreurs de stockage local
-  }
+function buildDefaultState() {
   return {
     events: initialEvents,
     books: initialBooks,
@@ -41,24 +36,86 @@ function getInitialState() {
   }
 }
 
+// Vérifie que l'état sauvegardé a la même structure que l'état par défaut
+function isValidSavedState(saved, defaults) {
+  if (!saved || typeof saved !== 'object') return false
+  return Object.keys(defaults).every((key) => {
+    if (!(key in saved)) return false
+    if (Array.isArray(defaults[key])) return Array.isArray(saved[key])
+    return true
+  })
+}
+
+// La session (membre / admin connecté) est gardée dans sessionStorage :
+// elle se ferme avec l'onglet et n'est pas mélangée aux données de démo.
+// ATTENTION : ce n'est pas une vraie sécurité. Les contrôles d'accès réels
+// devront être faits côté serveur (Phase 2).
+const SESSION_KEY = 'carn_demo_session_v1'
+
+function readSession() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null')
+    return {
+      currentMemberId: saved?.currentMemberId ?? null,
+      currentAdminId: saved?.currentAdminId ?? null,
+    }
+  } catch {
+    return { currentMemberId: null, currentAdminId: null }
+  }
+}
+
+function getInitialState() {
+  const defaults = buildDefaultState()
+  const session = readSession()
+  try {
+    LEGACY_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key))
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      if (isValidSavedState(parsed, defaults)) {
+        return { ...parsed, ...session }
+      }
+      localStorage.removeItem(STORAGE_KEY)
+    }
+  } catch {
+    // Ignorer les erreurs de stockage local
+  }
+  return { ...defaults, ...session }
+}
+
 export function AppProvider({ children }) {
   const [state, setState] = useState(getInitialState)
 
   useEffect(() => {
+    const { currentMemberId, currentAdminId, ...data } = state
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ ...data, currentMemberId: null, currentAdminId: null }),
+      )
+      sessionStorage.setItem(
+        SESSION_KEY,
+        JSON.stringify({ currentMemberId, currentAdminId }),
+      )
     } catch {
       // Ignorer si localStorage indisponible
     }
   }, [state])
 
+  // Un membre suspendu ou un accès désactivé perd sa session immédiatement
   const currentMember = useMemo(
-    () => state.members.find((m) => m.id === state.currentMemberId) || null,
+    () =>
+      state.members.find(
+        (m) => m.id === state.currentMemberId && m.status !== 'Suspendu',
+      ) || null,
     [state.members, state.currentMemberId],
   )
 
   const currentAdmin = useMemo(
-    () => state.adminAccounts.find((a) => a.id === state.currentAdminId) || null,
+    () =>
+      state.adminAccounts.find(
+        (a) => a.id === state.currentAdminId && a.status === 'Actif',
+      ) || null,
     [state.adminAccounts, state.currentAdminId],
   )
 
@@ -221,7 +278,12 @@ export function AppProvider({ children }) {
 
   // --- Actions Administration : Membres ---
   function adminAddMember(memberData) {
-    const nextNumber = state.members.length + 1
+    // Prochain numéro = plus grand numéro existant + 1 (évite les codes en double)
+    const maxNumber = state.members.reduce((max, m) => {
+      const match = /(\d+)$/.exec(m.memberCode || '')
+      return match ? Math.max(max, Number(match[1])) : max
+    }, 0)
+    const nextNumber = maxNumber + 1
     const code = `CARN-M-${String(nextNumber).padStart(3, '0')}`
     const newMember = {
       id: `mem-${Date.now()}`,
@@ -275,6 +337,7 @@ export function AppProvider({ children }) {
       id: `ann-${Date.now()}`,
       title: annData.title.trim(),
       audience: annData.audience || 'Tous les membres',
+      category: annData.category || 'Annonce générale',
       content: annData.content.trim(),
       date: new Date().toISOString().slice(0, 10),
       author: currentAdmin ? `${currentAdmin.role} (${currentAdmin.fullName})` : 'Administration CARN',
@@ -292,12 +355,81 @@ export function AppProvider({ children }) {
     }))
   }
 
+  // --- Actions Administration : Médiathèque audio ---
+  function adminSaveAudio(audioData) {
+    const clean = {
+      title: audioData.title.trim(),
+      theme: audioData.theme.trim() || 'Divers',
+      speaker: audioData.speaker.trim(),
+      date: audioData.date || new Date().toISOString().slice(0, 10),
+      duration: audioData.duration?.trim() || '',
+      summary: audioData.summary.trim(),
+      audioUrl: audioData.audioUrl || '',
+    }
+
+    if (audioData.id) {
+      setState((prev) => ({
+        ...prev,
+        teachings: prev.teachings.map((t) =>
+          t.id === audioData.id ? { ...t, ...clean } : t,
+        ),
+      }))
+      return
+    }
+
+    // Nouvel audio : il est ajouté et une notification « Nouvel enseignement »
+    // est publiée automatiquement pour les membres.
+    const created = {
+      ...clean,
+      id: `tch-${Date.now()}`,
+      series: clean.theme,
+      format: 'Audio',
+      keyPoints: [],
+    }
+    const announcement = {
+      id: `ann-${Date.now()}`,
+      title: `Nouvel enseignement : « ${created.title} »`,
+      audience: 'Tous les membres',
+      category: 'Nouvel enseignement',
+      content: `${created.speaker} — disponible dès maintenant dans la médiathèque.`,
+      date: new Date().toISOString().slice(0, 10),
+      author: currentAdmin ? `${currentAdmin.role} (${currentAdmin.fullName})` : 'Administration CARN',
+    }
+    setState((prev) => ({
+      ...prev,
+      teachings: [created, ...prev.teachings],
+      announcements: [announcement, ...prev.announcements],
+    }))
+  }
+
+  function adminDeleteAudio(audioId) {
+    setState((prev) => ({
+      ...prev,
+      teachings: prev.teachings.filter((t) => t.id !== audioId),
+    }))
+  }
+
+  // --- Présences par QR code : retrouve un membre à partir du contenu scanné ---
+  // Le QR code d'un membre contient « CARN-MEMBRE:<code membre> ».
+  function findMemberByQrValue(rawValue) {
+    const value = (rawValue || '').trim()
+    const code = value.toUpperCase().startsWith('CARN-MEMBRE:')
+      ? value.slice('CARN-MEMBRE:'.length)
+      : value
+    return (
+      state.members.find((m) => m.memberCode.toLowerCase() === code.trim().toLowerCase()) ||
+      null
+    )
+  }
+
   // --- Actions Administration : Librairie & Commandes ---
   function adminSaveBook(bookData) {
     const stockNum = Math.max(0, Number(bookData.stock) || 0)
+    // Stock à 0 : toujours « Épuisé ». Sinon : choix manuel, ou calcul automatique.
+    const autoAvailability =
+      stockNum === 0 ? 'Épuisé' : stockNum <= 5 ? 'Stock limité' : 'Disponible'
     const availability =
-      bookData.availability ||
-      (stockNum === 0 ? 'Épuisé' : stockNum <= 5 ? 'Stock limité' : 'Disponible')
+      stockNum === 0 ? 'Épuisé' : bookData.availability || autoAvailability
 
     if (bookData.id) {
       setState((prev) => ({
@@ -350,6 +482,15 @@ export function AppProvider({ children }) {
 
   // --- Actions Administration : Présences ---
   function adminRecordAttendance(data) {
+    const alreadyRecorded = state.attendance.some(
+      (a) => a.memberId === data.memberId && a.eventId === data.eventId,
+    )
+    if (alreadyRecorded) {
+      return {
+        ok: false,
+        error: 'Une présence est déjà enregistrée pour ce membre à cette activité.',
+      }
+    }
     const evt = state.events.find((e) => e.id === data.eventId)
     const created = {
       id: `att-${Date.now()}`,
@@ -363,6 +504,7 @@ export function AppProvider({ children }) {
       ...prev,
       attendance: [created, ...prev.attendance],
     }))
+    return { ok: true }
   }
 
   // --- Actions Administration : Gestion des accès individuels ---
@@ -393,21 +535,7 @@ export function AppProvider({ children }) {
 
   function resetDemoData() {
     localStorage.removeItem(STORAGE_KEY)
-    setState({
-      events: initialEvents,
-      books: initialBooks,
-      announcements: initialAnnouncements,
-      teachings: initialTeachings,
-      members: initialMembers,
-      adminAccounts: initialAdminAccounts,
-      contributions: initialContributions,
-      attendance: initialAttendance,
-      orders: initialOrders,
-      notifications: initialNotifications,
-      contactMessages: [],
-      currentMemberId: null,
-      currentAdminId: null,
-    })
+    setState(buildDefaultState())
   }
 
   const value = {
@@ -428,6 +556,9 @@ export function AppProvider({ children }) {
     adminDeleteEvent,
     adminAddAnnouncement,
     adminDeleteAnnouncement,
+    adminSaveAudio,
+    adminDeleteAudio,
+    findMemberByQrValue,
     adminSaveBook,
     adminUpdateOrderStatus,
     adminAddContribution,

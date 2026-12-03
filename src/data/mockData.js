@@ -147,6 +147,7 @@ export const initialAnnouncements = [
     date: '2026-12-01',
     author: 'Secrétariat CARN',
     audience: 'Tous les membres',
+    category: 'Programme / événement',
     content:
       'Les équipes d’accueil et de louange sont attendues dès 19h30 pour la mise en place. Les membres souhaitant soumettre des sujets de prière peuvent les déposer à l’accueil.',
   },
@@ -156,6 +157,7 @@ export const initialAnnouncements = [
     date: '2026-11-28',
     author: 'Librairie CARN',
     audience: 'Membres & Visiteurs',
+    category: 'Annonce générale',
     content:
       'L’ouvrage étant momentanément épuisé, une nouvelle impression est en cours. Vous pouvez tout de même enregistrer une demande de réservation.',
   },
@@ -165,20 +167,44 @@ export const initialAnnouncements = [
     date: '2026-11-20',
     author: 'Administration CARN',
     audience: 'Membres inscrits',
+    category: 'Annonce générale',
     content:
       'Chaque membre est invité à vérifier son numéro de téléphone et son quartier de résidence depuis son espace personnel afin de faciliter la communication.',
   },
 ]
 
+/**
+ * Catégories des annonces / notifications publiées par les responsables
+ * (cahier des charges, section 5).
+ */
+export const ANNOUNCEMENT_CATEGORIES = [
+  'Culte',
+  'Programme / événement',
+  'Annonce urgente',
+  'Changement d’horaire ou de lieu',
+  'Nouvel enseignement',
+  'Annonce générale',
+]
+
+/**
+ * Médiathèque audio (cahier des charges, sections 2 et 5).
+ * Chaque audio : titre, thème, prédicateur, date, description, fichier audio.
+ * Le fichier de démonstration est un simple son d'essai : les vrais fichiers
+ * audio autorisés à la diffusion seront fournis par l'église.
+ */
+export const DEMO_AUDIO_URL = '/audio/demo-enseignement.wav'
+
 export const initialTeachings = [
   {
     id: 'tch-1',
     title: 'La constance dans la foi face aux épreuves',
+    theme: 'Foi',
     series: 'Fondements de la Vie Chrétienne',
     speaker: 'Prophète Emmanuel K. Mensah (Démo)',
     date: '2026-11-29',
-    format: 'Audio & Notes',
+    format: 'Audio',
     duration: '52 min',
+    audioUrl: DEMO_AUDIO_URL,
     summary:
       'Enseignement sur l’ancrage dans les promesses bibliques et la paix intérieure au milieu des transitions.',
     keyPoints: [
@@ -190,11 +216,13 @@ export const initialTeachings = [
   {
     id: 'tch-2',
     title: 'L’esprit de service et l’humilité',
+    theme: 'Service',
     series: 'Disciples et Ouvriers',
     speaker: 'Prophète Emmanuel K. Mensah (Démo)',
     date: '2026-11-22',
-    format: 'Notes de lecture',
+    format: 'Audio',
     duration: '38 min',
+    audioUrl: DEMO_AUDIO_URL,
     summary:
       'Comment servir dans l’église locale avec fidélité, discrétion et sens des responsabilités.',
     keyPoints: [
@@ -206,17 +234,55 @@ export const initialTeachings = [
   {
     id: 'tch-3',
     title: 'Bâtir un autel de prière familial',
+    theme: 'Famille',
     series: 'Famille & Alliance',
     speaker: 'Pasteur Adjoint Daniel Yao (Démo)',
     date: '2026-11-15',
-    format: 'Audio & Notes',
+    format: 'Audio',
     duration: '45 min',
+    audioUrl: DEMO_AUDIO_URL,
     summary:
       'Principes simples pour instaurer des temps de prière et de partage biblique réguliers en famille.',
     keyPoints: [
       'Choisir un créneau court mais régulier accessible à tous.',
       'Associer les enfants par des lectures simples et la reconnaissance.',
       'Prier les uns pour les autres dans le respect et l’écoute.',
+    ],
+  },
+  {
+    id: 'tch-4',
+    title: 'La prière qui transforme',
+    theme: 'Prière',
+    series: 'Vie de Prière',
+    speaker: 'Pasteur Adjoint Daniel Yao (Démo)',
+    date: '2026-11-08',
+    format: 'Audio',
+    duration: '41 min',
+    audioUrl: DEMO_AUDIO_URL,
+    summary:
+      'Comprendre la prière comme un dialogue quotidien et persévérant avec Dieu.',
+    keyPoints: [
+      'Prier avec foi et persévérance.',
+      'Allier prière personnelle et prière communautaire.',
+      'Garder un cœur reconnaissant.',
+    ],
+  },
+  {
+    id: 'tch-5',
+    title: 'Le réveil commence dans le cœur',
+    theme: 'Réveil',
+    series: 'Réveil des Nations',
+    speaker: 'Prophète Emmanuel K. Mensah (Démo)',
+    date: '2026-10-25',
+    format: 'Audio',
+    duration: '58 min',
+    audioUrl: DEMO_AUDIO_URL,
+    summary:
+      'Message du culte spécial : le renouveau spirituel commence par une vie personnelle consacrée.',
+    keyPoints: [
+      'Le réveil personnel précède le réveil collectif.',
+      'La Parole comme fondement du renouveau.',
+      'Porter le message au-delà de l’église.',
     ],
   },
 ]
@@ -288,7 +354,7 @@ export const initialAdminAccounts = [
     email: 'pasteur@carn-admin.org',
     role: 'Pasteur Principal',
     status: 'Actif',
-    permissions: ['members', 'events', 'bookstore', 'finances', 'attendance', 'access'],
+    permissions: ['members', 'events', 'media', 'bookstore', 'finances', 'attendance', 'access'],
     lastLogin: '2026-12-01 09:15',
   },
   {
@@ -297,7 +363,7 @@ export const initialAdminAccounts = [
     email: 'secretariat@carn-admin.org',
     role: 'Secrétaire Générale',
     status: 'Actif',
-    permissions: ['members', 'events', 'attendance'],
+    permissions: ['members', 'events', 'media', 'attendance'],
     lastLogin: '2026-11-30 17:40',
   },
   {

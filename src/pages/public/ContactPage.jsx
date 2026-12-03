@@ -26,7 +26,7 @@ export function ContactPage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <span className="section-eyebrow" style={{ color: 'var(--gold-400)' }}>
+          <span className="section-eyebrow" style={{ color: 'var(--turquoise-300)' }}>
             Nous joindre
           </span>
           <h1>Contact & Localisation</h1>
@@ -41,7 +41,7 @@ export function ContactPage() {
           <div className="grid-2" style={{ alignItems: 'start', gap: '2rem' }}>
             {/* Coordonnées & Carte */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <div className="card card-gold-top">
+              <div className="card card-accent-top">
                 <h2 style={{ fontSize: '1.35rem', marginBottom: '1rem' }}>Coordonnées de l’église</h2>
                 <div className="event-meta" style={{ gap: '0.85rem' }}>
                   <div className="event-meta-row">
@@ -94,7 +94,7 @@ export function ContactPage() {
                     borderRadius: 'var(--radius-md)',
                     overflow: 'hidden',
                     border: '1px solid var(--border)',
-                    backgroundColor: 'var(--sky-50)',
+                    backgroundColor: 'var(--turquoise-50)',
                     padding: '1.25rem',
                   }}
                 >

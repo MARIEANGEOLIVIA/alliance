@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { siteConfig } from '../config/siteConfig'
 import { useApp } from '../context/useApp'
-import { CloseIcon, CrossEmblem, MenuIcon, ShieldIcon, UserIcon } from './Icons'
+import { CloseIcon, BrandEmblem, MenuIcon, ShieldIcon, UserIcon } from './Icons'
 
 const PUBLIC_LINKS = [
   { to: '/', label: 'Accueil', end: true },
   { to: '/a-propos', label: 'À propos' },
   { to: '/programmes', label: 'Programmes' },
   { to: '/librairie', label: 'Librairie' },
+  { to: '/mediatheque', label: 'Médiathèque' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -36,7 +37,7 @@ export function Navbar() {
       <div className="container navbar-inner">
         <Link to="/" className="brand-link" onClick={() => setMobileOpen(false)}>
           <span className="brand-mark">
-            <CrossEmblem size={24} />
+            <BrandEmblem size={24} />
           </span>
           <span className="brand-text">
             <span className="brand-acronym">{siteConfig.churchShortName}</span>

@@ -63,7 +63,7 @@ export function BookDetailPage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <Link to="/librairie" style={{ color: 'var(--gold-400)', fontSize: '0.9rem', fontWeight: 600 }}>
+          <Link to="/librairie" style={{ color: 'var(--turquoise-300)', fontSize: '0.9rem', fontWeight: 600 }}>
             ← Retour au catalogue
           </Link>
           <h1 style={{ marginTop: '0.5rem' }}>{book.title}</h1>
@@ -110,7 +110,7 @@ export function BookDetailPage() {
             </div>
 
             {/* Formulaire demande de commande */}
-            <div className="card card-gold-top">
+            <div className="card card-accent-top">
               <span className="section-eyebrow">Demande de commande</span>
               <h2 style={{ fontSize: '1.35rem', marginBottom: '0.4rem' }}>
                 Commander cet ouvrage
@@ -146,7 +146,7 @@ export function BookDetailPage() {
                     <label className="form-label">Montant estimé</label>
                     <div
                       className="form-control"
-                      style={{ backgroundColor: 'var(--sky-50)', fontWeight: 700, color: 'var(--navy-900)' }}
+                      style={{ backgroundColor: 'var(--turquoise-50)', fontWeight: 700, color: 'var(--petrole-900)' }}
                     >
                       {formatFcfa(book.priceFcfa * (Number(quantity) || 1))}
                     </div>

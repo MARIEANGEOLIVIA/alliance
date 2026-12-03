@@ -11,7 +11,8 @@ export function AdminBookstorePage() {
   const [author, setAuthor] = useState('Prophète Emmanuel K. Mensah (Démo)')
   const [priceFcfa, setPriceFcfa] = useState(5000)
   const [stock, setStock] = useState(10)
-  const [availability, setAvailability] = useState('Disponible')
+  // '' = disponibilité calculée automatiquement selon le stock
+  const [availability, setAvailability] = useState('')
   const [shortDescription, setShortDescription] = useState('')
   const [fullDescription, setFullDescription] = useState('')
   const [notice, setNotice] = useState('')
@@ -22,7 +23,7 @@ export function AdminBookstorePage() {
     setAuthor(book.author)
     setPriceFcfa(book.priceFcfa)
     setStock(book.stock)
-    setAvailability(book.availability)
+    setAvailability('')
     setShortDescription(book.shortDescription)
     setFullDescription(book.fullDescription)
     setNotice('')
@@ -34,7 +35,7 @@ export function AdminBookstorePage() {
     setAuthor('Prophète Emmanuel K. Mensah (Démo)')
     setPriceFcfa(5000)
     setStock(10)
-    setAvailability('Disponible')
+    setAvailability('')
     setShortDescription('')
     setFullDescription('')
   }
@@ -65,7 +66,7 @@ export function AdminBookstorePage() {
       </div>
 
       {/* Formulaire ouvrage */}
-      <div className="card card-gold-top">
+      <div className="card card-accent-top">
         <h2 style={{ fontSize: '1.2rem', marginBottom: '0.85rem' }}>
           {editingId ? 'Modifier un ouvrage' : 'Ajouter un nouvel ouvrage'}
         </h2>
@@ -135,6 +136,7 @@ export function AdminBookstorePage() {
                 value={availability}
                 onChange={(e) => setAvailability(e.target.value)}
               >
+                <option value="">Automatique (selon le stock)</option>
                 <option value="Disponible">Disponible</option>
                 <option value="Stock limité">Stock limité</option>
                 <option value="Épuisé">Épuisé</option>

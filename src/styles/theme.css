@@ -1,40 +1,46 @@
 /* ==========================================================================
-   CARN — Charte Graphique Officielle
-   Bleu marine (principal) · Bleu clair (secondaire) · Blanc · Touches dorées
+   CARN — Charte Graphique (cahier des charges actualisé, section 7)
+   Turquoise #14B8A6 (principale, dominante) · Blanc doux #F8FDFC (fonds)
+   · Gris élégant #6B7280 (textes secondaires) · Bleu pétrole #0B3B50
+   (titres, navigation, footer) · Rouge vif #E52420 (petites touches, avec modération)
    ========================================================================== */
 
 :root {
-  /* Bleu marine — confiance et stabilité */
-  --navy-950: #071426;
-  --navy-900: #0f2744;
-  --navy-800: #16365e;
-  --navy-700: #1f487a;
+  /* Bleu pétrole — titres, textes forts, navigation et footer */
+  --petrole-950: #062433;
+  --petrole-900: #0b3b50;
+  --petrole-800: #114b66;
+  --petrole-700: #1a5e7d;
 
-  /* Bleu clair — douceur */
-  --sky-50: #f3f8fd;
-  --sky-100: #e8f1fa;
-  --sky-200: #d1e4f6;
-  --sky-300: #9fc5ea;
-  --sky-500: #3b82c4;
-  --sky-600: #2b6aa6;
+  /* Turquoise — couleur principale de l'identité et éléments actifs.
+     Les nuances 600/700 servent aux boutons et liens pour garder un texte lisible. */
+  --turquoise-50: #f0fdfa;
+  --turquoise-100: #ccfbf1;
+  --turquoise-200: #99f6e4;
+  --turquoise-300: #5eead4;
+  --turquoise-400: #2dd4bf;
+  --turquoise-500: #14b8a6;
+  --turquoise-600: #0d9488;
+  --turquoise-700: #0f766e;
 
-  /* Blanc & Neutres — clarté et lisibilité */
+  /* Blanc doux — fonds de page, cartes et espaces clairs */
   --white: #ffffff;
-  --surface: #f8fafd;
-  --surface-alt: #f1f5f9;
-  --border: #dce6f2;
-  --border-strong: #c2d4e8;
+  --doux: #f8fdfc;
+  --surface: #f8fdfc;
+  --surface-alt: #eef7f6;
+  --border: #dcebea;
+  --border-strong: #bfd9d7;
 
-  /* Textes */
-  --text-primary: #0f233c;
-  --text-secondary: #435770;
-  --text-muted: #687b92;
+  /* Textes — gris élégant pour les textes secondaires */
+  --text-primary: #0b3b50;
+  --text-secondary: #6b7280;
+  --text-muted: #6b7280;
 
-  /* Touches dorées — souligner sans surcharger */
-  --gold-600: #a87e22;
-  --gold-500: #c89d3c;
-  --gold-400: #dfc070;
-  --gold-100: #fbf4e2;
+  /* Rouge vif — petites touches : boutons importants, icônes, accents */
+  --rouge-600: #c21b17;
+  --rouge-500: #e52420;
+  --rouge-400: #f05a56;
+  --rouge-100: #fde8e7;
 
   /* États */
   --success-bg: #e7f6ee;
@@ -43,8 +49,8 @@
   --warning-text: #946200;
   --danger-bg: #fdecec;
   --danger-text: #a52828;
-  --info-bg: #e8f1fa;
-  --info-text: #1f487a;
+  --info-bg: #ccfbf1;
+  --info-text: #0b3b50;
 
   /* Typographie */
   --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
@@ -56,10 +62,10 @@
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-xl: 22px;
-  --shadow-xs: 0 1px 2px rgba(15, 39, 68, 0.05);
-  --shadow-sm: 0 4px 12px rgba(15, 39, 68, 0.06);
-  --shadow-md: 0 10px 28px rgba(15, 39, 68, 0.09);
-  --shadow-lg: 0 18px 42px rgba(15, 39, 68, 0.14);
+  --shadow-xs: 0 1px 2px rgba(11, 59, 80, 0.05);
+  --shadow-sm: 0 4px 12px rgba(11, 59, 80, 0.06);
+  --shadow-md: 0 10px 28px rgba(11, 59, 80, 0.09);
+  --shadow-lg: 0 18px 42px rgba(11, 59, 80, 0.14);
 
   /* Transitions */
   --transition: 0.2s ease;

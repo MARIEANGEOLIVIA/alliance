@@ -29,7 +29,7 @@ export function BookstorePage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <span className="section-eyebrow" style={{ color: 'var(--gold-400)' }}>
+          <span className="section-eyebrow" style={{ color: 'var(--turquoise-300)' }}>
             Boutique indépendante
           </span>
           <h1>Librairie du CARN</h1>

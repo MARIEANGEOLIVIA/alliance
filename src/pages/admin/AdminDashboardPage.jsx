@@ -36,7 +36,7 @@ export function AdminDashboardPage() {
       {/* Permissions actives du responsable */}
       <div className="card" style={{ padding: '1rem 1.25rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem' }}>
-          <strong style={{ fontSize: '0.9rem', color: 'var(--navy-900)' }}>
+          <strong style={{ fontSize: '0.9rem', color: 'var(--petrole-900)' }}>
             Permissions attribuées à votre compte :
           </strong>
           {siteConfig.adminPermissionsCatalog
@@ -91,7 +91,7 @@ export function AdminDashboardPage() {
       {/* Raccourcis de gestion */}
       <div className="grid-3">
         {hasPerm('members') && (
-          <div className="card card-gold-top">
+          <div className="card card-accent-top">
             <h2 style={{ fontSize: '1.12rem', marginBottom: '0.45rem' }}>Gestion des membres</h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
               Ajouter, consulter, modifier les dossiers membres et gérer l’état des comptes.
@@ -103,7 +103,7 @@ export function AdminDashboardPage() {
         )}
 
         {hasPerm('events') && (
-          <div className="card card-gold-top">
+          <div className="card card-accent-top">
             <h2 style={{ fontSize: '1.12rem', marginBottom: '0.45rem' }}>Programmes & annonces</h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
               Créer, modifier, supprimer des événements et publier les annonces officielles.
@@ -115,7 +115,7 @@ export function AdminDashboardPage() {
         )}
 
         {hasPerm('bookstore') && (
-          <div className="card card-gold-top">
+          <div className="card card-accent-top">
             <h2 style={{ fontSize: '1.12rem', marginBottom: '0.45rem' }}>Librairie & commandes</h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
               Mettre à jour les ouvrages, prix en FCFA, stocks et suivre les demandes de commande.
@@ -127,7 +127,7 @@ export function AdminDashboardPage() {
         )}
 
         {hasPerm('finances') && (
-          <div className="card card-gold-top">
+          <div className="card card-accent-top">
             <h2 style={{ fontSize: '1.12rem', marginBottom: '0.45rem' }}>Cotisations & contributions</h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
               Enregistrer les contributions des membres et consulter les récapitulatifs financiers.
@@ -139,7 +139,7 @@ export function AdminDashboardPage() {
         )}
 
         {hasPerm('attendance') && (
-          <div className="card card-gold-top">
+          <div className="card card-accent-top">
             <h2 style={{ fontSize: '1.12rem', marginBottom: '0.45rem' }}>Gestion des présences</h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
               Enregistrer les présences aux activités et produire les récapitulatifs.
@@ -151,7 +151,7 @@ export function AdminDashboardPage() {
         )}
 
         {hasPerm('access') && (
-          <div className="card card-gold-top">
+          <div className="card card-accent-top">
             <h2 style={{ fontSize: '1.12rem', marginBottom: '0.45rem' }}>Gestion des accès</h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
               Créer des comptes individuels pour les responsables et attribuer leurs permissions.

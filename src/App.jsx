@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AppProvider } from './context/AppContext'
 import { useApp } from './context/useApp'
@@ -12,32 +12,54 @@ import { ProgramsPage } from './pages/public/ProgramsPage'
 import { BookstorePage } from './pages/public/BookstorePage'
 import { BookDetailPage } from './pages/public/BookDetailPage'
 import { ContactPage } from './pages/public/ContactPage'
+import { MediathequePage } from './pages/public/MediathequePage'
 
 import { AccountHubPage } from './pages/auth/AccountHubPage'
 import { MemberLoginPage } from './pages/auth/MemberLoginPage'
-import { AdminLoginPage } from './pages/auth/AdminLoginPage'
 
-import { MemberDashboardPage } from './pages/member/MemberDashboardPage'
-import { MemberProfilePage } from './pages/member/MemberProfilePage'
-import { MemberProgramsPage } from './pages/member/MemberProgramsPage'
-import { MemberTeachingsPage } from './pages/member/MemberTeachingsPage'
-import { MemberBookstorePage } from './pages/member/MemberBookstorePage'
-import { MemberContributionsPage } from './pages/member/MemberContributionsPage'
-import { MemberAttendancePage } from './pages/member/MemberAttendancePage'
+// Espaces Membre et Administration chargés à la demande (code splitting) :
+// les visiteurs du site public ne téléchargent pas ce code.
+function lazyPage(loader, name) {
+  return lazy(() => loader().then((module) => ({ default: module[name] })))
+}
 
-import { AdminDashboardPage } from './pages/admin/AdminDashboardPage'
-import { AdminMembersPage } from './pages/admin/AdminMembersPage'
-import { AdminProgramsPage } from './pages/admin/AdminProgramsPage'
-import { AdminBookstorePage } from './pages/admin/AdminBookstorePage'
-import { AdminContributionsPage } from './pages/admin/AdminContributionsPage'
-import { AdminAttendancePage } from './pages/admin/AdminAttendancePage'
-import { AdminAccessPage } from './pages/admin/AdminAccessPage'
+// Connexion admin : accessible uniquement par l'URL directe /mon-compte/admin
+// (aucun lien public). Chargée à la demande pour ne pas apparaître dans le code public.
+const AdminLoginPage = lazyPage(() => import('./pages/auth/AdminLoginPage'), 'AdminLoginPage')
+
+const MemberDashboardPage = lazyPage(() => import('./pages/member/MemberDashboardPage'), 'MemberDashboardPage')
+const MemberProfilePage = lazyPage(() => import('./pages/member/MemberProfilePage'), 'MemberProfilePage')
+const MemberQrCodePage = lazyPage(() => import('./pages/member/MemberQrCodePage'), 'MemberQrCodePage')
+const MemberProgramsPage = lazyPage(() => import('./pages/member/MemberProgramsPage'), 'MemberProgramsPage')
+const MemberTeachingsPage = lazyPage(() => import('./pages/member/MemberTeachingsPage'), 'MemberTeachingsPage')
+const MemberBookstorePage = lazyPage(() => import('./pages/member/MemberBookstorePage'), 'MemberBookstorePage')
+const MemberContributionsPage = lazyPage(() => import('./pages/member/MemberContributionsPage'), 'MemberContributionsPage')
+const MemberAttendancePage = lazyPage(() => import('./pages/member/MemberAttendancePage'), 'MemberAttendancePage')
+
+const AdminDashboardPage = lazyPage(() => import('./pages/admin/AdminDashboardPage'), 'AdminDashboardPage')
+const AdminMembersPage = lazyPage(() => import('./pages/admin/AdminMembersPage'), 'AdminMembersPage')
+const AdminProgramsPage = lazyPage(() => import('./pages/admin/AdminProgramsPage'), 'AdminProgramsPage')
+const AdminMediaPage = lazyPage(() => import('./pages/admin/AdminMediaPage'), 'AdminMediaPage')
+const AdminBookstorePage = lazyPage(() => import('./pages/admin/AdminBookstorePage'), 'AdminBookstorePage')
+const AdminContributionsPage = lazyPage(() => import('./pages/admin/AdminContributionsPage'), 'AdminContributionsPage')
+const AdminAttendancePage = lazyPage(() => import('./pages/admin/AdminAttendancePage'), 'AdminAttendancePage')
+const AdminAccessPage = lazyPage(() => import('./pages/admin/AdminAccessPage'), 'AdminAccessPage')
+
+function PageLoader() {
+  return (
+    <div className="page-loader" role="status">
+      <span className="page-loader-spinner" aria-hidden="true" />
+      Chargement…
+    </div>
+  )
+}
 
 const MEMBER_NAV = [
   { to: '/membre', label: 'Tableau de bord', end: true },
   { to: '/membre/profil', label: 'Mon profil' },
-  { to: '/membre/programmes', label: 'Programmes & annonces' },
-  { to: '/membre/enseignements', label: 'Enseignements' },
+  { to: '/membre/qr-code', label: 'Mon QR code' },
+  { to: '/membre/programmes', label: 'Programmes & notifications' },
+  { to: '/membre/enseignements', label: 'Médiathèque' },
   { to: '/membre/librairie', label: 'Librairie & commandes' },
   { to: '/membre/cotisations', label: 'Cotisations & contributions' },
   { to: '/membre/presences', label: 'Mes présences' },
@@ -61,7 +83,10 @@ function AdminPortalShell() {
       ? [{ to: '/admin/membres', label: 'Gestion des membres' }]
       : []),
     ...(perms.includes('events')
-      ? [{ to: '/admin/programmes', label: 'Programmes & annonces' }]
+      ? [{ to: '/admin/programmes', label: 'Programmes & notifications' }]
+      : []),
+    ...(perms.includes('media')
+      ? [{ to: '/admin/mediatheque', label: 'Médiathèque audio' }]
       : []),
     ...(perms.includes('bookstore')
       ? [{ to: '/admin/librairie', label: 'Gestion librairie' }]
@@ -85,6 +110,7 @@ export default function App() {
     <AppProvider>
       <BrowserRouter>
         <ScrollToTop />
+        <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Routes publiques */}
           <Route element={<PublicLayout />}>
@@ -93,10 +119,11 @@ export default function App() {
             <Route path="/programmes" element={<ProgramsPage />} />
             <Route path="/librairie" element={<BookstorePage />} />
             <Route path="/librairie/:id" element={<BookDetailPage />} />
+            <Route path="/mediatheque" element={<MediathequePage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/mon-compte" element={<AccountHubPage />} />
             <Route path="/connexion-membre" element={<MemberLoginPage />} />
-            <Route path="/connexion-admin" element={<AdminLoginPage />} />
+            <Route path="/mon-compte/admin" element={<AdminLoginPage />} />
           </Route>
 
           {/* Espace Membre (strictement séparé) */}
@@ -104,6 +131,7 @@ export default function App() {
             <Route element={<PrivateLayout mode="member" navItems={MEMBER_NAV} />}>
               <Route path="/membre" element={<MemberDashboardPage />} />
               <Route path="/membre/profil" element={<MemberProfilePage />} />
+              <Route path="/membre/qr-code" element={<MemberQrCodePage />} />
               <Route path="/membre/programmes" element={<MemberProgramsPage />} />
               <Route path="/membre/enseignements" element={<MemberTeachingsPage />} />
               <Route path="/membre/librairie" element={<MemberBookstorePage />} />
@@ -122,6 +150,9 @@ export default function App() {
               <Route element={<AdminProtectedRoute requiredPermission="events" />}>
                 <Route path="/admin/programmes" element={<AdminProgramsPage />} />
               </Route>
+              <Route element={<AdminProtectedRoute requiredPermission="media" />}>
+                <Route path="/admin/mediatheque" element={<AdminMediaPage />} />
+              </Route>
               <Route element={<AdminProtectedRoute requiredPermission="bookstore" />}>
                 <Route path="/admin/librairie" element={<AdminBookstorePage />} />
               </Route>
@@ -139,6 +170,7 @@ export default function App() {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </AppProvider>
   )

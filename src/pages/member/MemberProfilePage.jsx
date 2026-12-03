@@ -70,7 +70,7 @@ export function MemberProfilePage() {
         </div>
 
         {/* Informations modifiables autorisées */}
-        <div className="card card-gold-top">
+        <div className="card card-accent-top">
           <h2 style={{ fontSize: '1.2rem', marginBottom: '0.35rem' }}>
             Informations modifiables
           </h2>

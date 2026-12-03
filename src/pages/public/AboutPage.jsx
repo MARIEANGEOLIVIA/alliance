@@ -6,7 +6,7 @@ export function AboutPage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <span className="section-eyebrow" style={{ color: 'var(--gold-400)' }}>
+          <span className="section-eyebrow" style={{ color: 'var(--turquoise-300)' }}>
             À propos du CARN
           </span>
           <h1>{siteConfig.churchName}</h1>
@@ -20,7 +20,7 @@ export function AboutPage() {
       <section className="section">
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'start' }}>
-            <div className="card card-gold-top">
+            <div className="card card-accent-top">
               <span className="section-eyebrow">Histoire & Identité</span>
               <h2 className="section-title" style={{ marginBottom: '1rem' }}>
                 Nos origines et notre appel
@@ -33,7 +33,7 @@ export function AboutPage() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div className="card" style={{ backgroundColor: 'var(--sky-50)' }}>
+              <div className="card" style={{ backgroundColor: 'var(--turquoise-50)' }}>
                 <span className="section-eyebrow">Notre Vision</span>
                 <h3 style={{ marginBottom: '0.5rem' }}>Où Dieu nous conduit</h3>
                 <p style={{ color: 'var(--text-secondary)' }}>{siteConfig.about.vision}</p>
@@ -59,7 +59,7 @@ export function AboutPage() {
           </div>
           <div className="grid-4">
             {siteConfig.about.values.map((val) => (
-              <div key={val.title} className="card card-gold-top">
+              <div key={val.title} className="card card-accent-top">
                 <h3 style={{ fontSize: '1.08rem', marginBottom: '0.55rem' }}>{val.title}</h3>
                 <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
                   {val.description}
@@ -84,7 +84,7 @@ export function AboutPage() {
                     maxWidth: '380px',
                     margin: '0 auto',
                     borderRadius: 'var(--radius-lg)',
-                    border: '2px solid var(--gold-500)',
+                    border: '2px solid var(--turquoise-500)',
                     boxShadow: 'var(--shadow-md)',
                   }}
                 />

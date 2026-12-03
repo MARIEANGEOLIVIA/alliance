@@ -47,7 +47,7 @@ export function MemberBookstorePage() {
       </div>
 
       {/* Formulaire rapide membre */}
-      <div className="card card-gold-top">
+      <div className="card card-accent-top">
         <h2 style={{ fontSize: '1.2rem', marginBottom: '0.85rem' }}>Envoyer une demande de commande</h2>
         {feedback && (
           <div className={`alert alert-${feedback.type}`} style={{ marginBottom: '1rem' }}>

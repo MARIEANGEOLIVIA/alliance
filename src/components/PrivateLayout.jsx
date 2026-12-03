@@ -1,9 +1,10 @@
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/useApp'
-import { CrossEmblem, LogoutIcon } from './Icons'
+import { BrandEmblem, LogoutIcon } from './Icons'
 
 export function PrivateLayout({ mode, navItems }) {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const { currentMember, currentAdmin, logoutMember, logoutAdmin, resetDemoData } = useApp()
 
   const isAdmin = mode === 'admin'
@@ -27,11 +28,11 @@ export function PrivateLayout({ mode, navItems }) {
         <div>
           <Link to="/" className="portal-brand">
             <span className="brand-mark">
-              <CrossEmblem size={22} />
+              <BrandEmblem size={22} />
             </span>
             <div>
               <div style={{ fontWeight: 800, color: '#ffffff', lineHeight: 1.2 }}>CARN</div>
-              <div style={{ fontSize: '0.74rem', color: '#9fc5ea' }}>Retour à l’accueil</div>
+              <div style={{ fontSize: '0.74rem', color: 'var(--turquoise-300)' }}>Retour à l’accueil</div>
             </div>
           </Link>
 
@@ -61,7 +62,7 @@ export function PrivateLayout({ mode, navItems }) {
           </Link>
           <button
             type="button"
-            className="btn btn-gold btn-sm"
+            className="btn btn-accent btn-sm"
             onClick={handleLogout}
           >
             <LogoutIcon size={15} />
@@ -84,12 +85,12 @@ export function PrivateLayout({ mode, navItems }) {
       <div className="portal-main">
         <header className="portal-topbar">
           <div>
-            <div style={{ fontWeight: 700, color: 'var(--navy-900)' }}>{userName}</div>
+            <div style={{ fontWeight: 700, color: 'var(--petrole-900)' }}>{userName}</div>
             <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>{userRole}</div>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-            <span className="badge badge-gold">
+            <span className="badge badge-accent">
               Mode démonstration (Phase 1 sans serveur)
             </span>
             <Link to="/programmes" className="btn btn-outline btn-sm">
@@ -106,7 +107,9 @@ export function PrivateLayout({ mode, navItems }) {
               d’accès et protections réelles seront appliqués côté serveur lors de la Phase 2.
             </div>
           </div>
-          <Outlet />
+          <div key={pathname} className="page-transition">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

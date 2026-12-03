@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Point d'entrée CSS
+   - Tailwind CSS v4 (sans « preflight » pour ne pas casser les pages existantes)
+   - global.css est placé dans la couche « base » : les classes Tailwind
+     (couche « utilities ») ont donc toujours la priorité.
+   ========================================================================== */
+
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import './global.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Palette CARN disponible en classes Tailwind :
+   bg-petrole-900, text-turquoise-500, bg-doux, text-rouge-500, etc. */
+@theme {
+  /* Mêmes valeurs que src/styles/theme.css */
+  --color-petrole-950: #062433;
+  --color-petrole-900: #0b3b50;
+  --color-petrole-800: #114b66;
+  --color-petrole-700: #1a5e7d;
+
+  --color-turquoise-50: #f0fdfa;
+  --color-turquoise-100: #ccfbf1;
+  --color-turquoise-200: #99f6e4;
+  --color-turquoise-300: #5eead4;
+  --color-turquoise-400: #2dd4bf;
+  --color-turquoise-500: #14b8a6;
+  --color-turquoise-600: #0d9488;
+  --color-turquoise-700: #0f766e;
+
+  --color-doux: #f8fdfc;
+  --color-gris: #6b7280;
+
+  --color-rouge-100: #fde8e7;
+  --color-rouge-400: #f05a56;
+  --color-rouge-500: #e52420;
+  --color-rouge-600: #c21b17;
+
+  --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-serif: 'Georgia', 'Times New Roman', serif;
+
+  /* Animations de la page d'accueil */
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shine: shine 2.8s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      transform: translateX(-120%);
+    }
+    60%,
+    100% {
+      transform: translateX(220%);
+    }
+  }
+}
+
+/* Apparition au défilement (voir le composant Reveal) */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Transition douce entre les pages (fondu uniquement, sans déplacement) */
+  .page-transition {
+    animation: page-fade 0.35s ease-out both;
+  }
+
+  /* Petite animation de chargement */
+  .page-loader-spinner {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 999px;
+    border: 2px solid var(--turquoise-100);
+    border-top-color: var(--turquoise-600);
+    animation: loader-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Respect du réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

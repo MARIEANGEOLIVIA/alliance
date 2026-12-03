@@ -43,7 +43,7 @@ export function ProgramsPage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <span className="section-eyebrow" style={{ color: 'var(--gold-400)' }}>
+          <span className="section-eyebrow" style={{ color: 'var(--turquoise-300)' }}>
             Calendrier officiel
           </span>
           <h1>Programmes & Événements</h1>
@@ -100,11 +100,11 @@ export function ProgramsPage() {
             ) : (
               <div className="grid-3">
                 {upcomingEvents.map((evt) => (
-                  <article key={evt.id} className="card card-gold-top event-card">
+                  <article key={evt.id} className="card card-accent-top event-card">
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                         <span className="badge badge-sky">{evt.category}</span>
-                        <span className="badge badge-gold">À venir</span>
+                        <span className="badge badge-accent">À venir</span>
                       </div>
                       <h3 style={{ fontSize: '1.15rem', marginBottom: '0.55rem' }}>{evt.title}</h3>
                       <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>

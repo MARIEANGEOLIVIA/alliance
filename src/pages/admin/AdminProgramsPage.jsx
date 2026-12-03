@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useApp } from '../../context/useApp'
 import { formatDateFr, isUpcomingEvent } from '../../utils/formatters'
+import { ANNOUNCEMENT_CATEGORIES } from '../../data/mockData'
+import { CategoryBadge } from '../../components/CategoryBadge'
 
 const CATEGORIES = [
   'Culte',
@@ -31,6 +33,7 @@ export function AdminProgramsPage() {
 
   const [annTitle, setAnnTitle] = useState('')
   const [annAudience, setAnnAudience] = useState('Tous les membres')
+  const [annCategory, setAnnCategory] = useState(ANNOUNCEMENT_CATEGORIES[0])
   const [annContent, setAnnContent] = useState('')
   const [annNotice, setAnnNotice] = useState('')
 
@@ -75,9 +78,10 @@ export function AdminProgramsPage() {
     adminAddAnnouncement({
       title: annTitle,
       audience: annAudience,
+      category: annCategory,
       content: annContent,
     })
-    setAnnNotice('Annonce publiée avec succès.')
+    setAnnNotice('Notification publiée : les membres la retrouvent dans leur espace.')
     setAnnTitle('')
     setAnnContent('')
   }
@@ -100,7 +104,7 @@ export function AdminProgramsPage() {
 
       <div className="grid-2" style={{ alignItems: 'start' }}>
         {/* Formulaire Événement */}
-        <div className="card card-gold-top">
+        <div className="card card-accent-top">
           <h2 style={{ fontSize: '1.2rem', marginBottom: '0.85rem' }}>
             {editingId ? 'Modifier un événement' : 'Créer un événement'}
           </h2>
@@ -202,7 +206,7 @@ export function AdminProgramsPage() {
 
         {/* Formulaire Annonce */}
         <div className="card">
-          <h2 style={{ fontSize: '1.2rem', marginBottom: '0.85rem' }}>Publier une annonce</h2>
+          <h2 style={{ fontSize: '1.2rem', marginBottom: '0.85rem' }}>Publier une annonce / notification</h2>
           {annNotice && (
             <div className="alert alert-success" style={{ marginBottom: '1rem' }}>
               <span>{annNotice}</span>
@@ -220,6 +224,19 @@ export function AdminProgramsPage() {
                 onChange={(e) => setAnnTitle(e.target.value)}
                 required
               />
+            </div>
+            <div className="form-group">
+              <label className="form-label" htmlFor="ann-cat">Type de notification</label>
+              <select
+                id="ann-cat"
+                className="form-control"
+                value={annCategory}
+                onChange={(e) => setAnnCategory(e.target.value)}
+              >
+                {ANNOUNCEMENT_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
+              </select>
             </div>
             <div className="form-group">
               <label className="form-label" htmlFor="ann-aud">Public cible</label>
@@ -346,7 +363,8 @@ export function AdminProgramsPage() {
             >
               <div>
                 <strong>{ann.title}</strong>{' '}
-                <span className="badge badge-sky" style={{ marginLeft: '0.4rem' }}>{ann.audience}</span>
+                <CategoryBadge category={ann.category} />{' '}
+                <span className="badge badge-sky" style={{ marginLeft: '0.2rem' }}>{ann.audience}</span>
                 <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
                   {ann.content}
                 </p>

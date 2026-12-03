@@ -12,7 +12,8 @@ export function MemberProtectedRoute() {
 export function AdminProtectedRoute({ requiredPermission }) {
   const { currentAdmin } = useApp()
   if (!currentAdmin) {
-    return <Navigate to="/connexion-admin" replace />
+    // Ne pas révéler l'adresse de connexion admin : retour au portail Mon compte
+    return <Navigate to="/mon-compte" replace />
   }
   if (
     requiredPermission &&

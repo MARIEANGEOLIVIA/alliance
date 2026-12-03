@@ -33,7 +33,7 @@ export function AdminLoginPage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <Link to="/mon-compte" style={{ color: 'var(--gold-400)', fontSize: '0.9rem', fontWeight: 600 }}>
+          <Link to="/mon-compte" style={{ color: 'var(--turquoise-300)', fontSize: '0.9rem', fontWeight: 600 }}>
             ← Retour au portail Mon compte
           </Link>
           <h1 style={{ marginTop: '0.45rem' }}>Connexion — Espace Administration</h1>
@@ -46,7 +46,7 @@ export function AdminLoginPage() {
       <section className="section">
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'start', gap: '2rem' }}>
-            <div className="card" style={{ borderTop: '3px solid var(--navy-900)' }}>
+            <div className="card" style={{ borderTop: '3px solid var(--petrole-900)' }}>
               <h2 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>Compte responsable individuel</h2>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1.2rem' }}>
                 Connectez-vous avec votre adresse professionnelle nominative. Les rubriques affichées dépendent de votre rôle et de vos permissions.
@@ -89,7 +89,7 @@ export function AdminLoginPage() {
               </form>
             </div>
 
-            <div className="card" style={{ backgroundColor: 'var(--sky-50)' }}>
+            <div className="card" style={{ backgroundColor: 'var(--turquoise-50)' }}>
               <span className="section-eyebrow">Rôles & Permissions (Démo)</span>
               <h3 style={{ marginBottom: '0.5rem' }}>Tester selon les responsabilités</h3>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
@@ -113,12 +113,12 @@ export function AdminLoginPage() {
                     onClick={() => handleQuickSelect(acc.email)}
                   >
                     <div>
-                      <div style={{ fontWeight: 700, color: 'var(--navy-900)' }}>{acc.fullName}</div>
+                      <div style={{ fontWeight: 700, color: 'var(--petrole-900)' }}>{acc.fullName}</div>
                       <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                         {acc.role} · {acc.email}
                       </div>
                     </div>
-                    <span className="badge badge-gold">{acc.permissions.length} perm.</span>
+                    <span className="badge badge-accent">{acc.permissions.length} perm.</span>
                   </button>
                 ))}
               </div>

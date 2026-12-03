@@ -60,7 +60,7 @@ export function AdminAccessPage() {
       </div>
 
       {/* Création / Invitation */}
-      <div className="card card-gold-top">
+      <div className="card card-accent-top">
         <h2 style={{ fontSize: '1.2rem', marginBottom: '0.85rem' }}>
           Inviter / créer un compte responsable individuel
         </h2>

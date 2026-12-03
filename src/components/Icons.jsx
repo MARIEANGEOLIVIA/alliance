@@ -1,9 +1,14 @@
-export function CrossEmblem({ size = 24 }) {
+// Emblème sobre du CARN : une flamme stylisée (le « réveil ») dans un cercle,
+// sans symbole religieux marqué (cahier des charges, section 7).
+export function BrandEmblem({ size = 24 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="14" stroke="#C89D3C" strokeWidth="1.75" />
-      <path d="M16 7V25M10 14H22" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="16" cy="14" r="3" fill="#0F2744" stroke="#E4C373" strokeWidth="1.5" />
+      <circle cx="16" cy="16" r="14" stroke="#14B8A6" strokeWidth="1.75" />
+      <path
+        d="M16 6.5c.6 3.2 4.8 5.6 4.8 10.4a4.8 4.8 0 0 1-9.6 0c0-2.3 1.2-3.6 2.3-4.9.3 1.6 1.2 2.6 2.2 2.9-.6-3 .1-6 .3-8.4Z"
+        fill="currentColor"
+      />
+      <circle cx="16" cy="18.6" r="1.6" fill="#E52420" />
     </svg>
   )
 }

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useApp } from '../../context/useApp'
 import { formatDateFr, formatFcfa, isUpcomingEvent } from '../../utils/formatters'
 import { StatusBadge } from '../../components/StatusBadge'
+import { CategoryBadge } from '../../components/CategoryBadge'
 
 export function MemberDashboardPage() {
   const {
@@ -64,10 +65,10 @@ export function MemberDashboardPage() {
       </div>
 
       {/* Notifications importantes */}
-      <div className="card card-gold-top">
+      <div className="card card-accent-top">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
           <h2 style={{ fontSize: '1.2rem' }}>Notifications & informations importantes</h2>
-          <span className="badge badge-gold">{unreadCount} non lue(s)</span>
+          <span className="badge badge-accent">{unreadCount} non lue(s)</span>
         </div>
 
         {myNotifications.length === 0 ? (
@@ -81,7 +82,7 @@ export function MemberDashboardPage() {
                   padding: '0.9rem 1rem',
                   borderRadius: 'var(--radius-md)',
                   border: '1px solid var(--border)',
-                  backgroundColor: notif.read ? 'var(--white)' : 'var(--sky-50)',
+                  backgroundColor: notif.read ? 'var(--white)' : 'var(--turquoise-50)',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'flex-start',
@@ -90,7 +91,7 @@ export function MemberDashboardPage() {
                 }}
               >
                 <div>
-                  <div style={{ fontWeight: 700, color: 'var(--navy-900)' }}>{notif.title}</div>
+                  <div style={{ fontWeight: 700, color: 'var(--petrole-900)' }}>{notif.title}</div>
                   <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
                     {notif.message}
                   </p>
@@ -148,7 +149,10 @@ export function MemberDashboardPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
             {announcements.slice(0, 3).map((ann) => (
               <div key={ann.id} style={{ paddingBottom: '0.7rem', borderBottom: '1px solid var(--border)' }}>
-                <div style={{ fontWeight: 700, color: 'var(--navy-900)' }}>{ann.title}</div>
+                <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                  <span style={{ fontWeight: 700, color: 'var(--petrole-900)' }}>{ann.title}</span>
+                  <CategoryBadge category={ann.category} />
+                </div>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
                   {ann.content}
                 </p>
